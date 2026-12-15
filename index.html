@@ -12,7 +12,7 @@
 <!-- Your Tongue — ytng.io -->
 <script>(function(){try{
 if(/[?&]ytng_scan=/.test(location.search))return;
-var P="8f2fc9d1f5227f98327ab05e",B="en",T=[],K='__ytng_';
+var P="8f2fc9d1f5227f98327ab05e",B="en",T=["ru","he"],K='__ytng_';
 function H(s){s=String(s||'').trim();var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=(h*16777619)>>>0;}return h.toString(16).padStart(8,'0');}
 function R(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function G(k){return R(K+k);}
@@ -40,9 +40,10 @@ if(GM){document.documentElement.setAttribute('data-ytng-gender',GD);}
   data-project="8f2fc9d1f5227f98327ab05e"
   data-profile="standard"
   data-platform="unknown"
-  data-mode="collect"
+  data-mode="collect,gender"
   data-ytng-version="1.8.0"
   data-base-lang="en"
+  data-target-langs="ru,he"
   data-collect-url="https://ytng.io/api/apps/6a196861494ba00c34b4889b/functions/collectFromSnippet"
   data-scout-mode="standard"
   data-locale-sweep="0"
@@ -73,6 +74,8 @@ if(GM){document.documentElement.setAttribute('data-ytng-gender',GD);}
 </svg>
 </article>
 <section id="visit">
+<h2>Are you ready to get your hands muddy?</h2>
+<p>Choose your favorite glaze and sign your cup before you leave.</p>
 <h2>What to bring</h2>
 <p>Wear clothes that can get muddy. We provide clay, tools and aprons for up to six people.</p>
 <h2>When can I take my cup home?</h2>
