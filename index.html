@@ -9,6 +9,47 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f4e8;color:#142e54;font:1.15rem/1.6 system-ui}main,footer{max-width:72rem;margin:auto;padding:5vw}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid;padding-bottom:.9rem}a{color:inherit}article{display:grid;grid-template-columns:1.25fr 1fr;gap:6vw;align-items:center;margin:5vw auto}h1,h2{font:normal clamp(2.9rem,6.5vw,6rem)/1.02 Georgia;margin:.4em 0;letter-spacing:-.05em}h2{font-size:2.35rem}svg{width:100%;display:block;border-radius:50% 50% 0 0;background:#b8d8ff}section{border-top:1px solid;padding:1rem 0}footer{font-size:.85rem;padding-top:0}b{letter-spacing:.03em}@media(max-width:650px){article{display:flex;flex-direction:column}svg{width:80%}body{font-size:1rem}}
 </style>
+<!-- Your Tongue — ytng.io -->
+<script>(function(){try{
+if(/[?&]ytng_scan=/.test(location.search))return;
+var P="8f2fc9d1f5227f98327ab05e",B="en",T=[],K='__ytng_';
+function H(s){s=String(s||'').trim();var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=(h*16777619)>>>0;}return h.toString(16).padStart(8,'0');}
+function R(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function G(k){return R(K+k);}
+function J(k){try{var r=G(k);return r?JSON.parse(r):null;}catch(e){return null;}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}
+var HL=(document.documentElement.lang||'').slice(0,2).toLowerCase();
+var L=q&&T.indexOf(q)>=0?q:T.indexOf(HL)>=0?HL:T.indexOf(G('lang'))>=0?G('lang'):(navigator.language||'').slice(0,2);
+if(T.indexOf(L)<0)L=B;
+var GB=J('gender_bundle_'+L),GD=R('ytng:'+P+':gender')||'neutral';
+function GT(){if(!GB||!GB.texts)return null;var m={};for(var k in GB.texts){var it=GB.texts[k];if(!it)continue;var t=it.template||'',tk=it.tokens||{};if(!t)continue;var out=t;for(var p in tk){var f=tk[p]||{};out=out.split('{{'+p+'}}').join(f[GD]||f.neutral||f.male||'');}
+var src=it.source_text||it.plain||'';if(src)m[H(src)]=out;}return m;}
+var GM=GT();
+function mark(n){try{var e=n.parentElement;if(!e)return;var c=e.childNodes||[],i;for(i=0;i<c.length;i++)if(c[i]!==n&&c[i].nodeType===3&&(c[i].textContent||'').trim())return;var p=/_ytng_(\d+_\d+_\d+)_[0-9a-f]{8}$/.exec(e.getAttribute('data-ytng')||'');e.setAttribute('data-ytng','by_ytng_'+(p?p[1]:'0_0_0')+'_'+H(n.textContent));}catch(x){}}
+function apply1(root,M){if(!M)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[],n;while(n=w.nextNode())ns.push(n);for(var i=0;i<ns.length;i++){var nd=ns[i],t=nd.textContent.trim();if(!t||t.length<2)continue;var v=M[H(t)];if(v&&v!==t){nd.textContent=nd.textContent.replace(t,v);mark(nd);}}}
+function walk(root){apply1(root,GM);}
+function pass(){if(document.body)walk(document.body);}
+pass();
+document.addEventListener('DOMContentLoaded',pass);
+if(window.MutationObserver){new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var a=ms[i].addedNodes;for(var j=0;j<a.length;j++){var nd=a[j];if(nd.nodeType===1)walk(nd);else if(nd.nodeType===3){var t=nd.textContent.trim();if(t){var g=(GM&&GM[H(t)]);if(g&&g!==t){nd.textContent=nd.textContent.replace(t,g);mark(nd);}}}}}}).observe(document.documentElement,{childList:true,subtree:true});}
+if(GM){document.documentElement.setAttribute('data-ytng-gender',GD);}
+}catch(e){}})();</script>
+<script
+  src="https://ytng.io/ytng.js?v=1.8.0"
+  data-key="yt_pub_6a7ba051832802462cca1c0aef343014811d5afa21d3b12f"
+  data-project="8f2fc9d1f5227f98327ab05e"
+  data-profile="standard"
+  data-platform="unknown"
+  data-mode="collect"
+  data-ytng-version="1.8.0"
+  data-base-lang="en"
+  data-collect-url="https://ytng.io/api/apps/6a196861494ba00c34b4889b/functions/collectFromSnippet"
+  data-scout-mode="standard"
+  data-locale-sweep="0"
+  data-locale-sweep-mode="none"
+  data-collect-i18n="0"
+  async
+></script>
 </head>
 <body>
 <main>
