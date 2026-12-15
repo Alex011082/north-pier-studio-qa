@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>North Pier Studio · Widget test</title>
+<style>
+body{margin:0;background:#f6f4e8;color:#142e54;font:1.25rem/1.5 system-ui}
+main{max-width:56rem;margin:8vh auto;padding:5vw}
+h1{font:700 clamp(2rem,5vw,4rem)/1.17 Arial}
+header,footer{padding:1rem 0;border-block:1px solid;font-size:1rem}
+</style>
+</head>
+<body>
+<main>
+<header dir="ltr" lang="en">NORTH PIER STUDIO &nbsp; / &nbsp; YTNG · Widget test</header>
+<h1 id="title" data-ytng-context-key="title">אתה מוכן להתחיל?</h1>
+
+<p dir="ltr">10:30 · 90 min · $24</p>
+<footer dir="ltr" lang="en">Compiled Hebrew sample · Widget test · No live translations</footer>
+</main>
+<script src="./ytng.js?v=d76da0f" integrity="sha256-YhuLyf6nU3iOqnRhDi7G7zJX12Cr/y29a0ns+vOK+0Y="></script>
+<script>
+const language = 'he';
+const texts = {title:{"master_text_id": "sample", "context_key": "title", "selector": "#title", "template": "{{g2}} {{g1}} להתחיל?", "neutral": "אתה מוכן להתחיל?", "source_text": "אתה מוכן להתחיל?", "tokens": {"g1": {"male": "מוכן", "female": "מוכנה", "neutral": "מוכן"}, "g2": {"male": "אתה", "female": "את", "neutral": "אתה"}}}};
+window.__YTNG_MOCK_GENDER_RUNTIME__ = {
+  enabled:true, version:1,
+  config:{enabled:true,enabled_languages:['ru','he'],remember_choice:true,default_gender:'neutral',position:'bottom-right',show_tooltip:true},
+  bundle:{language,texts}
+};
+Ytng.initGender({debug:true, projectId:'north-pier-agreement-test-'+language,activeLang:language,baseLang:'en',targetLangs:['ru','he']});
+</script>
+</body></html>
