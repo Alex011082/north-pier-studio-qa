@@ -1,0 +1,27 @@
+name: Widget sample
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  widget:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check script pin and Hebrew agreement
+        working-directory: widget-test
+        run: |
+          node --check ytng.js
+          python3 - <<'PY'
+          import base64, hashlib, json, pathlib, re
+          html = pathlib.Path("compiled.html").read_text()
+          digest = base64.b64encode(hashlib.sha256(pathlib.Path("ytng.js").read_bytes()).digest()).decode()
+          assert f'integrity="sha256-{digest}"' in html
+          entry = json.loads(re.search(r"const texts = \{title:(.+)\};", html)[1])
+          for mode, expected in [('male','אתה מוכן להתחיל?'), ('female','את מוכנה להתחיל?'), ('neutral',entry['neutral'])]:
+              value = re.sub(r'\{\{(g\d+)\}\}', lambda m: entry['tokens'][m[1]][mode], entry['template'])
+              assert value == expected
+          assert entry['neutral'] in html.split('</h1>')[0]
+          PY
