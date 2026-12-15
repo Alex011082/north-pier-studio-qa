@@ -122,8 +122,8 @@
    * to close it — and closing it kills the scan, which the waiting stage can
    * only report as "nobody served the session".
    *
-   * It lives in a shadow root, like the gender widget, so the collector's tree
-   * walk cannot see it. That matters more than it looks: the walk runs on the
+   * The collector skips this banner and the gender widget explicitly when
+   * it walks open shadow roots. That matters more than it looks: the walk runs on the
    * same page view, and a banner in the light DOM would be collected as the
    * customer's own text and translated back onto their site.
    */
@@ -461,7 +461,11 @@
     const out = [];
     if (!root || typeof root.querySelectorAll !== 'function') return out;
     for (const el of root.querySelectorAll('*')) {
-      if (el.shadowRoot) out.push(el.shadowRoot, ..._openShadowRoots(el.shadowRoot));
+      if (!el.shadowRoot) continue;
+      // Skip only our own controls, including nested roots. Customer web
+      // components and customer copy with the same wording stay eligible.
+      if (el.getAttribute('data-ytng-ui') === 'scan-banner' || el.getAttribute('data-ytng-widget') === 'gender') continue;
+      out.push(el.shadowRoot, ..._openShadowRoots(el.shadowRoot));
     }
     return out;
   }
