@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>North Pier Studio · Widget test</title>
+<style>
+body{margin:0;background:#f6f4e8;color:#142e54;font:1.25rem/1.5 system-ui}
+main{max-width:56rem;margin:8vh auto;padding:5vw}
+h1{font:700 clamp(2rem,5vw,4rem)/1.17 Arial}
+header,footer{padding:1rem 0;border-block:1px solid;font-size:1rem}
+</style>
+</head>
+<body>
+<main>
+<header dir="ltr" lang="en">NORTH PIER STUDIO &nbsp; / &nbsp; YTNG · Widget test</header>
+<h1 id="title" data-ytng-context-key="title">אפשר להתחיל?</h1>
+<p id="copy" data-ytng-context-key="copy">זמן ליצור ספל מחימר.</p>
+<p dir="ltr">10:30 · 90 min · $24</p>
+<footer dir="ltr" lang="en">Sample phrases for the frontend test · No live translations</footer>
+</main>
+<script src="https://ytng.io/ytng.js?v=1.8.0"></script>
+<script>
+const ru = new URLSearchParams(location.search).get('lang') === 'ru';
+const language = ru ? 'ru' : 'he';
+document.documentElement.lang = language;
+document.documentElement.dir = ru ? 'ltr' : 'rtl';
+const phrases = ru ? [
+  ['Начнём?', 'Ты готов?', 'Ты готова?'],
+  ['Пора лепить кружку.', 'Ты выбрал глину.', 'Ты выбрала глину.']
+] : [
+  ['אפשר להתחיל?', 'אתה מוכן?', 'את מוכנה?'],
+  ['זמן ליצור ספל מחימר.', 'צור ספל מחימר.', 'צרי ספל מחימר.']
+];
+const texts = {};
+['title','copy'].forEach((id,i)=>{
+  const [neutral,male,female] = phrases[i];
+  document.getElementById(id).textContent = neutral;
+  texts[id] = {context_key:id,selector:'#'+id,template:'{{g1}}',neutral,tokens:{g1:{male,female,neutral}}};
+});
+window.__YTNG_MOCK_GENDER_RUNTIME__ = {
+  enabled:true, version:1,
+  config:{enabled:true,enabled_languages:['ru','he'],remember_choice:true,default_gender:'neutral',position:'bottom-right',show_tooltip:true},
+  bundle:{language,texts}
+};
+Ytng.initGender({debug:true, projectId:'north-pier-widget-test-'+language,activeLang:language,baseLang:'en',targetLangs:['ru','he']});
+</script>
+</body></html>
